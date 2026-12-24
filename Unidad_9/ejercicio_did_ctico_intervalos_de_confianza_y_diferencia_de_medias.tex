@@ -1,0 +1,137 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{spanish}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24, 62, 112}
+\definecolor{accent}{RGB}{168, 42, 42}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=primary
+}
+
+\title{\textbf{\color{primary}Ejercicio Didáctico:}\\
+\large ¿Por qué dos intervalos de confianza del $95\%$ pueden superponerse y aun así existir diferencia significativa?}
+\author{Práctica de Estadística Inferencial}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section{Enunciado}
+
+Una empresa de tecnología quiere comparar la duración real (en horas) de dos marcas de baterías recargables para dispositivos portátiles: \textbf{Marca A} y \textbf{Marca B}. Para ello, selecciona dos muestras aleatorias independientes de $n_A = 64$ baterías de la Marca A y $n_B = 64$ baterías de la Marca B, obteniendo los siguientes resultados:
+
+\begin{table}[h!]
+\centering
+\vspace{0.3em}
+\begin{tabular}{@{} l c c c @{}}
+\toprule
+\textbf{Población} & \textbf{Tamaño muestral ($n$)} & \textbf{Media muestral ($\bar{x}$)} & \textbf{Desvío muestral ($s$)} \\
+\midrule
+Marca A & $64$ & $50.0\text{ horas}$ & $8.0\text{ horas}$ \\
+Marca B & $64$ & $46.8\text{ horas}$ & $8.0\text{ horas}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Dado que las muestras son grandes, utilice la aproximación normal con $z_{0.025} = 1.96$ para un nivel de confianza del $95\%$ ($\alpha = 0.05$).
+
+\subsection*{Consignas}
+\begin{enumerate}[label=\textbf{\alph*)}]
+    \item Calcule el intervalo de confianza del $95\%$ para la duración media poblacional de la Marca A ($\mu_A$) y, por separado, el intervalo de confianza del $95\%$ para la duración media poblacional de la Marca B ($\mu_B$).
+    \item Observe los dos intervalos obtenidos en el inciso anterior: ¿se superponen? A partir de esa sola observación visual, ¿qué concluiría intuitivamente sobre si existe o no una diferencia estadísticamente significativa entre ambas marcas?
+    \item Calcule ahora el intervalo de confianza del $95\%$ para la \textbf{diferencia de medias} $\Delta = \mu_A - \mu_B$.
+    \item Utilizando el intervalo del inciso \textbf{c)}, decida si se rechaza la hipótesis nula $H_0: \mu_A = \mu_B$ (es decir, $\mu_A - \mu_B = 0$) con un nivel de significancia $\alpha = 0.05$.
+    \item \textbf{Reflexión:} Compare lo obtenido en los incisos \textbf{b)} y \textbf{d)}. ¿Cómo es posible que los dos intervalos individuales se superpongan y, sin embargo, el intervalo de la diferencia no contenga al $0$?
+\end{enumerate}
+
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+\section{Resolución paso a paso}
+
+\subsection*{a) Intervalos de confianza individuales del $95\%$}
+
+Primero calculamos el error estándar ($SE = s / \sqrt{n}$) de cada muestra:
+\begin{align*}
+SE_A &= \frac{s_A}{\sqrt{n_A}} = \frac{8.0}{\sqrt{64}} = \frac{8.0}{8} = 1.0\text{ hora} \\[0.5ex]
+SE_B &= \frac{s_B}{\sqrt{n_B}} = \frac{8.0}{\sqrt{64}} = \frac{8.0}{8} = 1.0\text{ hora}
+\end{align*}
+
+El margen de error individual al $95\%$ es $E = z_{0.025} \cdot SE = 1.96 \times 1.0 = 1.96\text{ horas}$ para ambas marcas. Por lo tanto:
+\begin{align*}
+\text{IC}_{95\%}(\mu_A) &= 50.0 \pm 1.96 = \mathbf{[48.04,\; 51.96]}\text{ horas} \\
+\text{IC}_{95\%}(\mu_B) &= 46.8 \pm 1.96 = \mathbf{[44.84,\; 48.76]}\text{ horas}
+\end{align*}
+
+\subsection*{b) Análisis del solapamiento}
+
+\textbf{Sí, los intervalos se superponen:} el tramo entre $48.04$ y $48.76$ horas pertenece simultáneamente a ambos intervalos.
+
+Una intuición muy extendida —pero incorrecta— llevaría a pensar que, como existen valores plausibles en común para $\mu_A$ y $\mu_B$, no habría evidencia suficiente para rechazar $H_0: \mu_A = \mu_B$ con $\alpha = 0.05$. Como veremos a continuación, esa regla visual es demasiado estricta.
+
+\subsection*{c) Intervalo de confianza del $95\%$ para la diferencia ($\mu_A - \mu_B$)}
+
+Tratamos ahora a la diferencia $\Delta = \mu_A - \mu_B$ como un único parámetro. Su estimación puntual es:
+\begin{equation*}
+\bar{x}_A - \bar{x}_B = 50.0 - 46.8 = 3.20\text{ horas}
+\end{equation*}
+
+Como las dos muestras son independientes, la varianza de la diferencia es la \textbf{suma de las varianzas}:
+\begin{equation*}
+SE_{\text{dif}} = \sqrt{SE_A^2 + SE_B^2} = \sqrt{1.0^2 + 1.0^2} = \sqrt{2} \approx 1.414\text{ horas}
+\end{equation*}
+
+El margen de error para la diferencia es:
+\begin{equation*}
+E_{\text{dif}} = 1.96 \times 1.414 \approx 2.77\text{ horas}
+\end{equation*}
+
+Construimos entonces el intervalo de confianza del $95\%$ para $\mu_A - \mu_B$:
+\begin{equation*}
+\text{IC}_{95\%}(\mu_A - \mu_B) = 3.20 \pm 2.77 = \mathbf{[0.43,\; 5.97]}\text{ horas}
+\end{equation*}
+
+\subsection*{d) Decisión sobre $H_0: \mu_A = \mu_B$ con $\alpha = 0.05$}
+
+El valor nulo $\Delta = 0$ \textbf{queda completamente afuera} del intervalo $[0.43,\; 5.97]$. Por la dualidad exacta entre el test de hipótesis y el intervalo de confianza de la diferencia, \textbf{se rechaza $H_0$ con $\alpha = 0.05$}.
+
+Como verificación directa, el estadístico de prueba $z$ resulta:
+\begin{equation*}
+z = \frac{\bar{x}_A - \bar{x}_B}{SE_{\text{dif}}} = \frac{3.20}{1.414} \approx 2.26 > 1.96 \quad (p \approx 0.024 < 0.05)
+\end{equation*}
+Existe evidencia estadísticamente significativa de que la Marca A dura más que la Marca B (en promedio, entre $0.43$ y $5.97$ horas más con un $95\%$ de confianza).
+
+\subsection*{e) Explicación conceptual: por qué ocurre esto}
+
+La aparente contradicción se resuelve comparando los dos márgenes de error:
+\begin{itemize}
+    \item Para que los dos intervalos individuales \textbf{no se superpongan}, la distancia entre las medias debe superar la \textbf{suma directa} de ambos márgenes:
+    \begin{equation*}
+    E_A + E_B = 1.96 + 1.96 = \mathbf{3.92\text{ horas}}
+    \end{equation*}
+    \item Para que el intervalo de la diferencia \textbf{no contenga al $0$}, la distancia entre las medias solo debe superar el margen de error de la diferencia:
+    \begin{equation*}
+    E_{\text{dif}} = \sqrt{E_A^2 + E_B^2} = \sqrt{1.96^2 + 1.96^2} \approx \mathbf{2.77\text{ horas}}
+    \end{equation*}
+\end{itemize}
+
+Como nuestra diferencia observada ($3.20$ horas) cayó justo entre $2.77$ y $3.92$, los intervalos individuales se superponen pero la diferencia es estadísticamente significativa.
+
+\textbf{Intuición:} Exigir que dos intervalos independientes del $95\%$ no se toquen equivale a pedir que ambos errores muestrales ocurran en direcciones opuestas y extremas \textit{al mismo tiempo} ($\bar{x}_A$ en su cola superior y $\bar{x}_B$ en su cola inferior), un evento mucho más improbable que el $5\%$. Por ello, para evaluar si dos medias difieren, el criterio correcto es siempre el \textbf{intervalo de confianza de la diferencia}, y no el solapamiento visual de los intervalos individuales.
+
+\end{document}

@@ -1,0 +1,157 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{spanish}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{enumitem}
+\setlist[itemize]{label=-}
+\usepackage{amsmath, amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\definecolor{primary}{RGB}{24, 62, 112}
+\definecolor{accent}{RGB}{168, 42, 42}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=primary,
+    urlcolor=primary
+}
+
+\title{\textbf{\color{primary}Pruebas de Hipótesis e Intervalos de Confianza:}\\
+\large Fundamentos, Dualidad Matemática, Errores Comunes y Contraste con el Enfoque Bayesiano}
+\author{Resumen teórico de Estadística Inferencial}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Este documento presenta una síntesis teórica de los conceptos centrales de la estadística inferencial clásica: las pruebas de hipótesis, la estimación por intervalos de confianza y la dualidad exacta que los vincula. Se analiza en profundidad la diferencia entre comparar una muestra contra un valor de referencia y comparar dos poblaciones independientes (haciendo énfasis en el intervalo de confianza de la diferencia), se sistematizan los errores conceptuales más frecuentes y se expone brevemente cómo el enfoque bayesiano aborda las mismas preguntas.
+\end{abstract}
+
+\tableofcontents
+\vspace{1em}
+\hrule
+\vspace{1em}
+
+% ==============================================================================
+\section{Pruebas de Hipótesis: Qué Evalúan y Qué Permiten Concluir}
+% ==============================================================================
+
+En la estadística inferencial clásica (frecuentista), una prueba de hipótesis evalúa la compatibilidad de los datos muestrales observados con una afirmación específica sobre un parámetro poblacional, denominada \textbf{hipótesis nula} ($H_0$).
+
+\subsection{Alcance real de la decisión}
+Al ejecutar un test con un nivel de significancia $\alpha$ (habitualmente $\alpha = 0.05$), solo existen dos resultados posibles:
+\begin{itemize}
+    \item \textbf{Rechazar $H_0$:} Los datos observados resultan suficientemente improbables bajo el supuesto de que $H_0$ es verdadera (el $p$-valor es menor que $\alpha$). Existe evidencia estadística a favor de la hipótesis alternativa ($H_a$).
+    \item \textbf{No rechazar $H_0$:} Los datos no aportan evidencia suficiente para descartar $H_0$. Esto \textbf{nunca} equivale a ``aceptar'' o demostrar que $H_0$ es verdadera: la ausencia de evidencia no constituye evidencia de ausencia.
+\end{itemize}
+
+\subsection{Qué parámetro se pone a prueba}
+Cada test de hipótesis evalúa un parámetro concreto y no dice nada sobre los demás:
+\begin{itemize}
+    \item Un test $z$ o un test $t$ de Student para la media ($H_0: \mu = \mu_0$) únicamente aporta evidencia sobre si la \textbf{media poblacional} $\mu$ difiere del valor de referencia $\mu_0$.
+    \item Rechazar $H_0$ en un test de medias \textbf{no implica} que el desvío estándar $\sigma$ de la población alternativa sea distinto (de hecho, algunos tests clásicos de dos muestras asumen varianzas iguales). Para evaluar cambios en la dispersión se requieren pruebas específicas para la varianza (como $\chi^2$, $F$ o Levene).
+\end{itemize}
+
+\subsection{Cómo se estima la población alternativa en el enfoque clásico}
+Un test de hipótesis por sí solo responde una pregunta binaria (sí/no) y no indica cuánto vale el parámetro de la población alternativa ni cuán grande es el efecto. Sin embargo, con \textbf{los mismos datos muestrales} es posible estimar tanto la media como el desvío de la población alternativa mediante \textbf{estimación puntual y por intervalos}:
+\begin{itemize}
+    \item \textbf{Para la media $\mu$:} Se emplea la media muestral $\bar{x}$ y se construye un intervalo de confianza (normal o $t$ de Student).
+    \item \textbf{Para el desvío $\sigma$:} Se emplea el desvío muestral $s$ y se construye un intervalo de confianza aparte basado en la distribución $\chi^2$.
+\end{itemize}
+
+% ==============================================================================
+\section{Dualidad entre Pruebas de Hipótesis e Intervalos de Confianza}
+% ==============================================================================
+
+Existe una equivalencia matemática exacta (\textbf{dualidad}) entre un test de hipótesis bilateral de nivel $\alpha$ y un intervalo de confianza bilateral de nivel $1 - \alpha$. Sin embargo, la forma en que se aplica cambia de manera decisiva según se trate de una o dos muestras.
+
+\subsection{Caso 1: Una muestra contra un valor de referencia ($H_0: \mu = \mu_0$)}
+En este escenario, $H_0$ no posee un intervalo de confianza propio: es un único valor fijo $\mu_0$. El único intervalo que se construye es el de la muestra observada, centrado en $\bar{x}$ con margen de error $E = z_{\alpha/2} \cdot SE$ (o $t_{\alpha/2} \cdot SE$):
+\begin{equation}
+\text{IC}_{1-\alpha}(\mu) = \bigl[\bar{x} - E,\;\; \bar{x} + E\bigr]
+\end{equation}
+
+La dualidad establece que se rechaza $H_0: \mu = \mu_0$ (bilateral, nivel $\alpha$) \textbf{si y solo si} el valor $\mu_0$ queda completamente fuera del intervalo:
+\begin{equation}
+|\bar{x} - \mu_0| > E \iff \mu_0 \notin \text{IC}_{1-\alpha}(\mu)
+\end{equation}
+
+\subsection{Caso 2: Dos muestras independientes ($H_0: \mu_1 = \mu_2$)}
+Cuando se comparan dos poblaciones desconocidas a partir de dos muestras independientes, el parámetro de interés para decidir si difieren no es $\mu_1$ ni $\mu_2$ por separado, sino su diferencia $\Delta = \mu_1 - \mu_2$. Bajo $H_0$, se cumple $\Delta = 0$.
+
+Como las muestras son independientes, las varianzas de las medias muestrales se suman:
+\begin{equation}
+\text{Var}(\bar{X}_1 - \bar{X}_2) = \text{Var}(\bar{X}_1) + \text{Var}(\bar{X}_2) \implies SE_{\text{dif}} = \sqrt{SE_1^2 + SE_2^2}
+\end{equation}
+
+El \textbf{intervalo de confianza de la diferencia} al nivel $1 - \alpha$ resulta:
+\begin{equation}
+\text{IC}_{1-\alpha}(\mu_1 - \mu_2) = (\bar{x}_1 - \bar{x}_2) \pm z_{\alpha/2}\sqrt{SE_1^2 + SE_2^2}
+\end{equation}
+
+La dualidad exacta en dos muestras se verifica \textbf{únicamente con este intervalo}: se rechaza $H_0: \mu_1 = \mu_2$ con nivel $\alpha$ \textbf{si y solo si el $0$ queda fuera} de $\text{IC}_{1-\alpha}(\mu_1 - \mu_2)$.
+
+\subsection{Por qué dos intervalos individuales pueden superponerse y aun así rechazar $H_0$}
+Si se construyen los intervalos de confianza individuales del $95\%$ para $\mu_1$ y $\mu_2$ por separado (con márgenes $E_1 = z_{\alpha/2} SE_1$ y $E_2 = z_{\alpha/2} SE_2$), ocurre una desigualdad geométrica fundamental:
+\begin{equation}
+E_{\text{dif}} = \sqrt{E_1^2 + E_2^2} \;<\; E_1 + E_2
+\end{equation}
+
+En consecuencia:
+\begin{enumerate}
+    \item Para que los dos intervalos individuales \textbf{no se superpongan}, la distancia $|\bar{x}_1 - \bar{x}_2|$ debe superar $E_1 + E_2$.
+    \item Para \textbf{rechazar $H_0$} (excluir al $0$ del intervalo de la diferencia), basta con que $|\bar{x}_1 - \bar{x}_2|$ supere $\sqrt{E_1^2 + E_2^2}$.
+    \item Cuando $|\bar{x}_1 - \bar{x}_2|$ cae entre $\sqrt{E_1^2 + E_2^2}$ y $E_1 + E_2$, los dos intervalos individuales \textbf{se superponen en sus extremos} y, sin embargo, el test rechaza $H_0$ con $\alpha = 0.05$.
+\end{enumerate}
+
+Intuitivamente, exigir que dos intervalos independientes del $95\%$ no se toquen equivale a pedir que ambos errores muestrales ocurran en direcciones opuestas y extremas al mismo tiempo, un evento mucho menos probable que el $5\%$ (cercano al $0.5\%$ cuando $SE_1 = SE_2$). En cambio, rechazar $H_0$ sí garantiza siempre que la media muestral de un grupo ($\bar{x}_2$) quede fuera del intervalo individual del otro grupo ($\text{IC}(\mu_1)$), ya que $\sqrt{E_1^2 + E_2^2} > E_1$.
+
+\begin{table}[h!]
+\centering
+\caption{Resumen de la dualidad entre pruebas bilaterales (nivel $\alpha$) e intervalos de confianza ($1 - \alpha$).}
+\label{tab:dualidad}
+\vspace{0.4em}
+\begin{tabularx}{\textwidth}{@{} l l X @{}}
+\toprule
+\textbf{Escenario} & \textbf{Criterio exacto de rechazo} & \textbf{Advertencia clave} \\
+\midrule
+Una muestra ($H_0: \mu = \mu_0$) & $\mu_0 \notin \text{IC}_{1-\alpha}(\mu)$ & Equivalencia exacta solo si el test y el IC son ambos bilaterales (o ambos unilaterales). \\[1.2ex]
+Dos muestras ($H_0: \mu_1 = \mu_2$) & $0 \notin \text{IC}_{1-\alpha}(\mu_1 - \mu_2)$ & Los ICs individuales pueden superponerse y aun así rechazarse $H_0$. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+% ==============================================================================
+\section{Errores Comunes y Malentendidos Frecuentes}
+% ==============================================================================
+
+\begin{enumerate}
+    \item \textbf{Interpretar $\alpha$ como un porcentaje de superposición geométrica:} El nivel $\alpha$ no mide cuánto pueden solaparse dos intervalos. Representa la \textbf{probabilidad de error de Tipo I a largo plazo} (rechazar $H_0$ cuando es verdadera). De igual modo, un nivel de confianza del $95\%$ significa que, al repetir el procedimiento de muestreo infinitas veces, el $95\%$ de los intervalos construidos contendrá al parámetro verdadero.
+    \item \textbf{Usar el solapamiento de intervalos individuales como test de hipótesis:} Si dos intervalos del $95\%$ no se superponen, es seguro que existe diferencia significativa (con $p < 0.05$); pero si se superponen ligeramente, \textbf{no} se puede concluir que no haya diferencia sin calcular el intervalo de la diferencia o el test correspondiente.
+    \item \textbf{Mezclar un test unilateral con un intervalo bilateral:} Un test unilateral con $\alpha = 0.05$ utiliza el valor crítico $z_{0.05} = 1.645$, mientras que un intervalo de confianza bilateral del $95\%$ utiliza $z_{0.025} = 1.96$. Si el estadístico observado cae entre $1.645$ y $1.96$, el test unilateral rechaza $H_0$ aunque $\mu_0$ permanezca dentro del intervalo bilateral. Para preservar la dualidad, un test unilateral requiere un intervalo de confianza unilateral.
+    \item \textbf{Confundir significancia estadística con relevancia práctica:} Con tamaños muestrales muy grandes, el error estándar $SE = s/\sqrt{n}$ se vuelve diminuto y el test puede rechazar $H_0$ por diferencias minúsculas y carentes de importancia práctica. El intervalo de confianza ayuda a corregir este sesgo al mostrar la magnitud real del efecto estimado.
+    \item \textbf{Creer que un IC del $95\%$ significa ``hay un $95\%$ de probabilidad de que $\mu$ esté en este intervalo'':} En el marco frecuentista, el parámetro $\mu$ es una constante fija (no una variable aleatoria), por lo que una vez calculado un intervalo concreto, $\mu$ está adentro o afuera con probabilidad $1$ o $0$. La probabilidad del $95\%$ recae sobre el \textit{método} de construcción del intervalo antes de observar la muestra.
+\end{enumerate}
+
+% ==============================================================================
+\section{Puente hacia el Enfoque Bayesiano}
+% ==============================================================================
+
+La estadística bayesiana aborda las limitaciones del marco clásico reemplazando la decisión binaria de rechazo por la \textbf{estimación directa de la distribución posterior conjunta} de todos los parámetros desconocidos.
+
+En el problema de comparar medias y desvíos, en lugar de separar el análisis en un test de hipótesis para $\mu$, un intervalo de confianza para $\mu$ y otro aparte para $\sigma$, el enfoque bayesiano modela los datos (por ejemplo, $y_i \sim \mathcal{N}(\mu, \sigma^2)$), asigna distribuciones \textit{prior} y obtiene mediante muestreo (como MCMC) la distribución posterior conjunta $f(\mu, \sigma \mid \text{datos})$. Esto ofrece tres ventajas inmediatas:
+\begin{itemize}
+    \item \textbf{Estimación simultánea:} Se obtienen en un solo paso las distribuciones completas de la media y del desvío, propagando la incertidumbre de un parámetro al otro.
+    \item \textbf{Intervalos de credibilidad con interpretación directa:} Un intervalo de credibilidad del $95\%$ sí permite afirmar literalmente que, dados los datos y el modelo, existe un $95\%$ de probabilidad de que el parámetro se encuentre en ese rango.
+    \item \textbf{Preguntas directas sobre diferencias relevantes:} Al contar con muestras conjuntas de dos grupos $(\mu_1, \mu_2)$, es inmediato calcular la distribución de $\mu_1 - \mu_2$ y evaluar directamente probabilidades de interés práctico, como $P(\mu_1 > \mu_2 \mid \text{datos})$ o $P(|\mu_1 - \mu_2| > \delta_{\text{min}} \mid \text{datos})$.
+\end{itemize}
+
+\end{document}
